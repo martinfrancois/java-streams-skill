@@ -12,6 +12,8 @@ Use this when changing `AGENTS.md` or files under `docs/agents/`.
   add or update a link instead.
 - When the user corrects wording, naming, scope, eval design, public metadata, or project policy,
   make that correction durable in the relevant `docs/agents/` file.
+- Keep instructions that only agents follow, such as what an agent may merge or push, out of
+  `CONTRIBUTING.md`. It is written for people. Put those rules in `docs/agents/`.
 
 ## What May Stay In AGENTS.md
 
