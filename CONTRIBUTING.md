@@ -145,8 +145,9 @@ tessl plugin publish --dry-run --bump patch .
 ```
 
 Hosted evals require Tessl authentication and a linked Tessl project. Prefer
-`scripts/run_eval_suite.sh`; it runs from a temporary plugin copy so with-context variants can see
-the skill bundle. By default, it uses Tessl's default solver so contributors without model-selection
+`scripts/run_eval_suite.sh`; it runs in the linked checkout. For a selected subset or another suite,
+it moves `evals/` aside, stages the requested scenarios there and restores the original on exit.
+Run only one suite at a time per checkout. By default, it uses Tessl's default solver so contributors without model-selection
 entitlement can still run evals. If your Tessl plan allows explicit model selection, Sonnet 4.6 or a
 better frontier model is recommended for a more representative real-world check. Start with targeted
 runs when possible to conserve Tessl daily rate-limit budget:
