@@ -37,6 +37,9 @@ jobs:
       - name: Test eval criteria validator
         run: python3 scripts/test_validate_eval_criteria.py
 
+      - name: Test eval scripts
+        run: python3 scripts/test_eval_scripts.py
+
       - name: Compile validation scripts
         run: python3 -m py_compile scripts/*.py
 
