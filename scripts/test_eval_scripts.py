@@ -16,12 +16,15 @@ from classify_eval_result import classify
 
 
 SCRIPTS = Path(__file__).resolve().parent
+# A Git hook exports GIT_DIR, which would send the fixture commit to the real checkout.
+ENV = {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
+ENV.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
 
 
 def run_script(script: str, *args: object) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(SCRIPTS / script), *map(str, args)],
-        capture_output=True, text=True, check=False,
+        capture_output=True, text=True, check=False, env=ENV,
     )
 
 
@@ -226,7 +229,7 @@ class ImpactTests(unittest.TestCase):
                 folder.mkdir(parents=True)
                 (folder / "task.md").write_text(content, encoding="utf-8")
 
-            env = dict(os.environ, GIT_AUTHOR_NAME="Fixture", GIT_AUTHOR_EMAIL="fixture@example.invalid",
+            env = dict(ENV, GIT_AUTHOR_NAME="Fixture", GIT_AUTHOR_EMAIL="fixture@example.invalid",
                        GIT_COMMITTER_NAME="Fixture", GIT_COMMITTER_EMAIL="fixture@example.invalid")
             # Commit only throwaway fixture data, never the contribution checkout.
             for command in (["init", "-q"], ["add", "."],
