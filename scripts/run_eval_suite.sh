@@ -185,7 +185,7 @@ copy_scenario() {
   local candidate parent
   if [[ "$requested" == */* ]]; then
     # The main suite has already been moved aside for staging.
-    parent="$(cd "$(dirname "$requested")" && pwd -P)" || exit 1
+    parent="$(cd -P "$(dirname "$requested")" && pwd)" || exit 1
     if [[ "$parent" != "$(cd "$repo_root/$source_dir" && pwd -P)" ]]; then
       echo "Scenario outside $suite: $requested" >&2
       exit 1
