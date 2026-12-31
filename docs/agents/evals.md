@@ -159,7 +159,8 @@ benchmark claims, or scoring rules.
   legitimate coverage just to improve lift.
 - Track raw score, percentage-point lift, raw score ratio, missed-point reduction, and the
   `stream_quality` subtotal when updating benchmark claims.
-- Use `scripts/run_eval_suite.sh` for hosted evals. It runs from a temporary plugin copy, passes
+- Use `scripts/run_eval_suite.sh` for hosted evals. It stages selected scenarios
+  in the linked checkout, passes
   `--skill java-streams` so with-context runs actually exercise this skill, passes `--force` so
   post-fix checks cannot reuse stale hosted solutions, and enforces the suite variant policy. Use the
   Tessl default solver unless intentionally comparing another model. If the account has
@@ -292,8 +293,11 @@ Update this section whenever active eval membership or scoring changes.
 - Hosted evidence for `31` and `43`, 2026-10-20 and 2026-10-21, default solver, both variants:
   the 1.2.5 publish run scored 295 with the skill against 110 without (`43` at 95 for one
   forbidden word in a comment, 100 on its isolated rerun); the run IDs are tabled in
-  `evals/NUMBERING.md`. The runs
-  are tabled in `evals/NUMBERING.md`, which also records the run that confirms the three together.
+  `evals/NUMBERING.md`, which also records the run that confirms the three together.
+- For 1.2.8 the three main scenarios scored 300 with the skill and 108 without it.
+  In the 13-scenario reference suite, `50` and `57` still varied across reruns, as they did
+  on 1.2.7. In regression, 37 of 38 scenarios scored 100 with context. Scenario `45`
+  scored 95 on the domain-named helper criterion.
 - Scenario movement notes in `evals/NUMBERING.md`, `evals-reference/NUMBERING.md`, and
   `evals-regression/NUMBERING.md` preserve the classification rationale, with the local screening
   numbers that justified each move.
