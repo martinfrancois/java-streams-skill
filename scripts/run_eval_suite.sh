@@ -15,12 +15,12 @@ Examples:
   scripts/run_eval_suite.sh main -- --label "main check"
   scripts/run_eval_suite.sh reference 15-session-roster-indexes -- --label "targeted reference"
   scripts/run_eval_suite.sh regression -- --label "regression safety"
-  scripts/run_eval_suite.sh main -- --agent claude:claude-sonnet-4-6 --label "representative model check"
+  scripts/run_eval_suite.sh main -- --agent claude --model claude-sonnet-4-6 --label "representative model check"
 
 Model-selection note:
   Do not pin Sonnet in default commands; the script runs with the current Tessl default solver.
   On accounts without model-selection entitlements (including many free plans), passing
-  `--agent` for a specific model (for example, `claude:claude-sonnet-4-6`) can return
+  `--agent` for a specific model (for example, `--agent claude --model claude-sonnet-4-6`) can return
   a "Missing required entitlement" error. Prefer default commands for routine checks and
   save explicit model pins for accounts where modelSelection is enabled.
   If model-selection is available, Sonnet 4.6 or a better model is a good representative check.
@@ -181,22 +181,21 @@ mv "$staged_evals" "$backup_evals"
 mkdir -p "$staged_evals"
 
 copy_scenario() {
-  local requested="$1"
-  local candidate
-
-  if [[ -d "$source_path/$requested" ]]; then
-    candidate="$source_path/$requested"
-  elif [[ -d "$requested" ]]; then
-    candidate="$(cd "$requested" && pwd)"
-  else
-    local base
-    base="$(basename "$requested")"
-    if [[ -d "$source_path/$base" ]]; then
-      candidate="$source_path/$base"
-    else
-      echo "Unknown $suite scenario: $requested" >&2
+  local requested="${1%/}"
+  local candidate parent
+  if [[ "$requested" == */* ]]; then
+    # The main suite has already been moved aside for staging.
+    parent="$(cd "$(dirname "$requested")" && pwd -P)" || exit 1
+    if [[ "$parent" != "$(cd "$repo_root/$source_dir" && pwd -P)" ]]; then
+      echo "Scenario outside $suite: $requested" >&2
       exit 1
     fi
+  fi
+  candidate="$source_path/$(basename "$requested")"
+  if [[ ! -d "$candidate" || -L "$candidate" || ! -f "$candidate/criteria.json" ||
+        "$(cd "$candidate/.." && pwd -P)" != "$(cd "$source_path" && pwd -P)" ]]; then
+    echo "Unknown $suite scenario: $requested" >&2
+    exit 1
   fi
 
   cp -a "$candidate" "$staged_evals/"
