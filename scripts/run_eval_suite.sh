@@ -171,7 +171,10 @@ restore() {
   set +e
   if [[ -d "$backup_evals" ]]; then
     rm -rf "$staged_evals"
-    mv "$backup_evals" "$staged_evals"
+    if ! mv "$backup_evals" "$staged_evals"; then
+      echo "Could not restore evals/. The original is still in $backup_evals" >&2
+      exit 1
+    fi
   fi
   rm -rf "$tmp_dir"
 }
