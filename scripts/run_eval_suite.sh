@@ -157,7 +157,8 @@ if [[ "$suite" == "main" && "${#scenarios[@]}" -eq 0 ]]; then
     cd "$repo_root"
     tessl eval run ${variant_args[@]+"${variant_args[@]}"} "${skill_args[@]}" "${freshness_args[@]}" ${extra_args[@]+"${extra_args[@]}"} .
   )
-  exit 0
+  # bash 3.2 doesn't stop at a failed subshell, so pass its status on.
+  exit "$?"
 fi
 
 tmp_dir="$(mktemp -d)"
