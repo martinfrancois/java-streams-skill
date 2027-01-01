@@ -27,6 +27,7 @@ jobs:
   publish:
     name: Publish Tessl plugin
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment: tessl-release
     steps:
       - name: Checkout manual ref
