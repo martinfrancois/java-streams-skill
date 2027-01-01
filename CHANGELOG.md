@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.9](https://github.com/martinfrancois/java-streams-skill/compare/v1.2.8...v1.2.9) (2027-01-01)
+
+
+### Bug Fixes
+
+* **eval:** preserve tessl exit status in run_eval_suite.sh main ([5311878](https://github.com/martinfrancois/java-streams-skill/commit/53118784832e936b1c12af04f63bf9745968e489))
+* **scripts:** keep the evals backup when restoring it fails ([8e8270d](https://github.com/martinfrancois/java-streams-skill/commit/8e8270db432b7d1b86a8931209f5cbf95a63d01e))
+* **scripts:** resolve symlinks before checking a scenario's suite ([986a885](https://github.com/martinfrancois/java-streams-skill/commit/986a885516b08b47a189a3446c5886dda6d489b6))
+* **scripts:** restrict scenario selection to the requested suite ([78a8fb4](https://github.com/martinfrancois/java-streams-skill/commit/78a8fb495361513ecf37c675b4c31dc5dc9ee206))
+
 ## [1.2.8](https://github.com/martinfrancois/java-streams-skill/compare/v1.2.7...v1.2.8) (2026-11-09)
 
 
